@@ -144,3 +144,42 @@ void Particle::unitTests()
 
     cout << "Score: " << score << " / 7" << endl;
 }
+
+Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosition) : m_A(2, numPoints)
+{
+	// Initialize m_ttl with the global constant TTL
+	m_ttl = TTL;
+    // Initialize m_numPoints with numPoints
+    m_numPoints = numPoints;
+    // Initialize m_randiansPerSec to a random angular velocity
+    m_radiansPerSec = ((float)rand() / (RAND_MAX)) * M_PI;
+
+    m_cartesianPlane.setCenter(0, 0);
+    m_cartesianPlane.setSize(target.getSize().x, (-1.0) * target.getSize().y);
+
+    m_centerCoordinate = target.mapPixelToCoords(mouseClickPosition, m_cartesianPlane);
+
+    // Assign m_vx and m_vy to random pixel velocities
+    m_vx = rand() % 401 / 100;
+    m_vy = rand() % 401 / 100;
+
+    // Assign m_color1 and m_color2 with Colors
+    m_color1 = Color::White;
+    m_color2 = Color(rand() % 256);
+
+    // Intitialize theta
+    double theta = ((float)rand() / (RAND_MAX)) * (M_PI / 2);
+    // Intitialize dTheta
+    double dTheta = 2 * M_PI / (numPoints - 1);
+    
+    for (int j = 0; j < numPoints; j++)
+    {
+        int r = rand() % 61 / 20;
+        double dx = r * cos(theta);
+        double dy = r * sin(theta);
+        m_A(0, j) = m_centerCoordinate.x + dx;
+        m_A(1, j) = m_centerCoordinate.y + dy;
+
+        theta += dTheta;
+    }
+}
