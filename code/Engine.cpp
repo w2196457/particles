@@ -54,25 +54,39 @@ void Engine::input()
 					Particle p(m_Window, numPoints, position);
 				}
 			}
-		if (event.type == Event::KeyPressed)
-		{
-			// Handle the player quitting
-			if (Keyboard::isKeyPressed(Keyboard::Escape))
+			if (event.type == Event::KeyPressed)
 			{
-				m_Window.close();
-			}	
+				// Handle the player quitting
+				if (Keyboard::isKeyPressed(Keyboard::Escape))
+				{
+					m_Window.close();
+				}
+			}
 		}
 	}
 }
 
 void Engine::update(float dtAsSeconds)
 {
-
-
+	for (int i = 0; i < m_particles.size();)
+	{
+		if (m_particles.at(i).getTTL() > 0.0)
+		{
+			m_particles.at(i).update(dtAsSeconds);
+			i++;
+		}
+		else {
+			m_particles.erase(m_particles.begin() + i);
+		}
+	}
 }
 
 void Engine::draw()
 {
-
-
+	m_Window.clear(Color::Black);
+	for (int i = 0; i < m_particles.size(); i++)
+	{
+		m_Window.draw(m_particles.at(i));
+	}
+	m_Window.display();
 }
