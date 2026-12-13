@@ -183,3 +183,23 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
         theta += dTheta;
     }
 }
+
+void Particle::draw(RenderTarget& target, RenderStates states) const
+{
+    // Construct a VertexArray
+    VertexArray lines(TriangleFan, m_numPoints + 1);
+    // Declare a local Vector2f
+    Vector2f center = Vector2f(target.mapCoordsToPixel(m_centerCoordinate, m_cartesianPlane));
+    // Assign lines[0] with cneter and color
+    lines[0].position = center;
+    lines[0].color = m_color1;
+
+    for (int j = 1; j <= m_numPoints; j++)
+
+    {
+        lines[j].position = Vector2f(target.mapCoordsToPixel(Vector2f(m_A(0, j - 1), m_A(1, j - 1)), m_cartesianPlane));
+        lines[j].color = m_color2;
+    }
+
+    target.draw(lines);
+}
