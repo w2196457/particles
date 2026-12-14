@@ -52,6 +52,7 @@ void Engine::input()
 					Vector2i position = Mouse::getPosition(m_Window);
 					int numPoints = rand() % (50 - 25 + 1) + 25;
 					Particle p(m_Window, numPoints, position);
+					m_particles.push_back(p);
 				}
 			}
 			if (event.type == Event::KeyPressed)

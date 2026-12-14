@@ -159,12 +159,12 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
     m_centerCoordinate = target.mapPixelToCoords(mouseClickPosition, m_cartesianPlane);
 
     // Assign m_vx and m_vy to random pixel velocities
-    m_vx = rand() % 401 / 100;
-    m_vy = rand() % 401 / 100;
+    m_vx = rand() % 401 + 100;
+    m_vy = rand() % 401 + 100;
 
     // Assign m_color1 and m_color2 with Colors
     m_color1 = Color::White;
-    m_color2 = Color(rand() % 256);
+    m_color2 = Color(rand() % 256, rand() % 256, rand() % 256);
 
     // Intitialize theta
     double theta = ((float)rand() / (RAND_MAX)) * (M_PI / 2);
@@ -173,7 +173,7 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
     
     for (int j = 0; j < numPoints; j++)
     {
-        int r = rand() % 61 / 20;
+        int r = rand() % 61 + 20;
         double dx = r * cos(theta);
         double dy = r * sin(theta);
         m_A(0, j) = m_centerCoordinate.x + dx;
@@ -226,8 +226,8 @@ void Particle::translate(double xShift, double yShift)
 {
     TranslationMatrix T(xShift, yShift, m_numPoints);
     m_A = T + m_A;
-    m_centerCoordinate.x = xShift;
-    m_centerCoordinate.y = yShift;
+    m_centerCoordinate.x += xShift;
+    m_centerCoordinate.y += yShift;
 }
 
 void Particle::rotate(double theta)
