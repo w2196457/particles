@@ -173,7 +173,7 @@ Particle::Particle(RenderTarget& target, int numPoints, Vector2i mouseClickPosit
     
     for (int j = 0; j < numPoints; j++)
     {
-        int r = rand() % 61 + 20;
+        int r = rand() % 46 + 20;
         double dx = r * cos(theta);
         double dy = r * sin(theta);
         m_A(0, j) = m_centerCoordinate.x + dx;
@@ -214,6 +214,8 @@ void Particle::update(float dt)
     // Declare float dx and dy
     float dx;
     float dy;
+	// Assign m_vx * dt to dx
+	dx = m_vx * dt
     // Subtract G * dt from m_vy
     m_vy -= (G * dt);
     // Assign m_vy * dt to dy
