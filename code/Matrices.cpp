@@ -109,12 +109,19 @@ namespace Matrices
 
 	TranslationMatrix::TranslationMatrix(double xShift, double yShift, int nCols) : Matrix(2, nCols)
 	{
-		int x = 0;
-		int y = 1;
-		
-		for (int j = 0; j < nCols; j++)
+		for (int i = 0; i < 2; i++)
 		{
-			a.at(x).at(j) = xShift;
+			for (int j = 0; j < nCols; j++)
+			{
+				if (i == 0)
+				{
+					a.at(i).at(j) = xShift;
+				}
+				else
+				{
+					a.at(i).at(j) = yShift;
+				}
+			}
 		}
 	}
 }
