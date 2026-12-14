@@ -100,7 +100,7 @@ namespace Matrices
 	{
 
 	}
-	TranslationMatrix::TranslationMatrix(double xShift, double yShift, int numPoints)
+	TranslationMatrix::TranslationMatrix(double xShift, double yShift, int nCols) : Matrix(2, nCols)
 	{
 
 

@@ -1,6 +1,5 @@
 #include "Particle.h"
 
-
 bool Particle::almostEqual(double a, double b, double eps)
 {
 	return fabs(a - b) < eps;
@@ -202,4 +201,54 @@ void Particle::draw(RenderTarget& target, RenderStates states) const
     }
 
     target.draw(lines);
+}
+
+void Particle::update(float dt)
+{
+    // Subtract dt from m_ttl
+    m_ttl -= dt;
+    // Call rotate w/ angle of dt * m_radiansPerSec
+    rotate(dt * m_radiansPerSec);
+    // Call scale using SCALE 
+    scale(SCALE);
+    // Declare float dx and dy
+    float dx;
+    float dy;
+    // Subtract G * dt from m_vy
+    m_vy -= (G * dt);
+    // Assign m_vy * dt to dy
+    dy = m_vy * dt;
+    // Call translate using dx,dy as arguments
+    translate(dx, dy);
+}
+
+void Particle::translate(double xShift, double yShift)
+{
+    TranslationMatrix T(xShift, yShift, m_numPoints);
+    m_A = T + m_A;
+    m_centerCoordinate.x = xShift;
+    m_centerCoordinate.y = yShift;
+}
+
+void Particle::rotate(double theta)
+{
+    Vector2f temp = m_centerCoordinate;
+    translate(-m_centerCoordinate.x, -m_centerCoordinate.y);
+
+    RotationMatrix R(theta);
+    m_A = R * m_A;
+
+    translate(temp.x, temp.y);
+}
+
+void Particle::scale(double c)
+{
+    Vector2f temp = m_centerCoordinate;
+    translate(-m_centerCoordinate.x, -m_centerCoordinate.y);
+
+    ScalingMatrix S(c);
+    
+    m_A = S * m_A;
+
+    translate(temp.x, temp.y);
 }
